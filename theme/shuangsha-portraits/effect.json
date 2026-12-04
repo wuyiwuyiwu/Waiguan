@@ -1,0 +1,9 @@
+{
+  "name": "黑白双煞立绘",
+  "description": "会话两侧的动态双煞。武器随运行、待回复和有更新状态变化。",
+  "hosts": ["codex"],
+  "version": 1,
+  "order": 127,
+  "enabled": true,
+  "params": {}
+}

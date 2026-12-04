@@ -1,0 +1,56 @@
+{
+  "accent": {
+    "enabled": false
+  },
+  "background": {
+    "enabled": false
+  },
+  "caret": {
+    "enabled": false
+  },
+  "caret-trail": {
+    "enabled": false
+  },
+  "code-gradient": {
+    "enabled": false
+  },
+  "glass": {
+    "enabled": false
+  },
+  "rainbow-text": {
+    "enabled": false
+  },
+  "squircle-corners": {
+    "enabled": false
+  },
+  "stream-cursor": {
+    "enabled": false
+  },
+  "text-reveal": {
+    "enabled": false
+  },
+  "typing-particles": {
+    "enabled": true,
+    "count": 4,
+    "life": 300,
+    "sources": "user",
+    "shake": false
+  },
+  "thread-ring": {
+    "enabled": true,
+    "followTheme": false,
+    "turnSeconds": 3.2,
+    "border": 1.5,
+    "radius": 10,
+    "halo": 0.5,
+    "hoverHalo": 0.85,
+    "runningHalo": 0.2,
+    "lift": true
+  },
+  "shuangsha-portraits": {
+    "enabled": true
+  },
+  "compact-activity": {
+    "enabled": true
+  }
+}

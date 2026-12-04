@@ -1,0 +1,9 @@
+{
+  "name": "收起侧栏时显示对话状态",
+  "description": "侧栏收起后，在标题栏显示本机 Codex 后台的会话状态。",
+  "version": 2,
+  "hosts": ["codex"],
+  "enabled": true,
+  "order": 126,
+  "params": {}
+}

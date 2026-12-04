@@ -1,0 +1,841 @@
+/* The chat and composer share the portrait reservation when the projects are open. */
+@media (min-width: 2300px) {
+  html[data-woodfish-codex] [data-app-action-timeline-scroll] {
+    --thread-content-responsive-max-width: calc(50.5rem - var(--wf-thread-portrait-reserve, 0px)) !important;
+  }
+  html[data-woodfish-codex][data-wf-shuangsha-ready][data-codex-window-type="electron"]
+    [data-app-shell-frame][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]
+    [data-app-shell-active-page="true"] [data-app-action-timeline-scroll] {
+    --wf-thread-portrait-reserve: clamp(0px, calc((var(--codex-sidebar-preferred-width, 290px)
+      - var(--app-shell-navigation-rail-width, 52px) + var(--border-width-hairline, .5px)) / 2), 16rem);
+  }
+  html[data-woodfish-codex] [data-app-action-timeline-scroll]
+    [class~="max-w-(--thread-body-max-width)"] {
+    inset-inline-start: clamp(0px, calc((100% - var(--thread-body-max-width)) / 2),
+      calc(33px + var(--wf-thread-portrait-reserve, 0px) / 2)) !important;
+  }
+}
+html[data-woodfish-codex]
+  [data-thread-scroll-footer] > .bg-surface.pointer-events-none,
+html[data-woodfish-codex] [data-app-action-timeline-scroll]
+  .sticky.bottom-0[aria-hidden="true"] > .pointer-events-none.from-surface[aria-hidden="true"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Reserve the pet's space from the composer surface, even across re-registration.
+   The outer root still carries the conversation's full-width art anchor. */
+@media (min-width: 2300px) {
+  html[data-woodfish-codex]
+    [data-thread-scroll-footer] [data-codex-composer-root][data-composer-placement="thread"]:not(:has([data-composer-expand-toggle][aria-pressed="true"]))
+    > :is([data-composer-rail], [data-composer-surface-variant], :has([data-composer-surface-variant])) {
+    width: max(min(100%, 36rem), calc(100% - 12.25rem));
+  }
+
+  html[data-woodfish-codex]
+    [data-thread-scroll-footer] [data-codex-composer-root][data-composer-placement="thread"]:not(:has([data-composer-expand-toggle][aria-pressed="true"]))
+    > [data-composer-rail][data-composer-rail-placement="above"]:has(> [data-composer-rail-framed]) {
+    margin-inline: 0;
+  }
+}
+
+/* Give the sidebar halo room to fade without widening the project rows. */
+@supports (overflow: clip) and (overflow-clip-margin: 8px) {
+  html[data-woodfish-codex] .sidebar-navigation
+    .overflow-hidden[style*="opacity: 1"]:has(> div > [data-app-action-sidebar-project-list-id]) {
+    overflow: clip;
+    overflow-clip-margin: 8px;
+  }
+
+  html[data-woodfish-codex] .sidebar-navigation :is(
+    [data-app-action-sidebar-thread-active="true"],
+    [data-app-action-sidebar-thread-row]:has(.motion-safe\:animate-spin)
+  )::before {
+    inset: -8px -7px;
+    filter: blur(5px);
+    mask-image:
+      linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent),
+      linear-gradient(to bottom, transparent, #000 13px, #000 calc(100% - 13px), transparent);
+    mask-composite: intersect;
+  }
+}
+
+/* BEGIN WOODFISH SHORT PLUSH 2026-12-02
+   Actual built-in ImageGen material; neutral gray, ivory replies, sage messages.
+   Remove this entire marked block to restore the previous appearance.
+   Existing art, layout, particle and backend status implementations stay above.
+*/
+html[data-woodfish-codex] {
+  --wf-plush-texture: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/silver-gray-runtime.webp");
+  --wf-plush-size: 620px 620px;
+  --wf-plush-ink: #2e3532;
+  --wf-plush-muted: #58615b;
+  --wf-plush-ivory: linear-gradient(rgb(255 252 241 / 88%), rgb(255 252 241 / 88%)), var(--wf-plush-texture);
+  --wf-plush-sage: linear-gradient(rgb(207 232 163 / 78%), rgb(207 232 163 / 78%)), var(--wf-plush-texture);
+  --wf-plush-gray: linear-gradient(rgb(151 135 139 / 26%), rgb(151 135 139 / 26%)), var(--wf-plush-texture);
+  --color-text: var(--wf-plush-ink) !important;
+  --color-text-primary: var(--wf-plush-ink) !important;
+  --color-text-prose: var(--wf-plush-ink) !important;
+  --color-text-emphasis: #232c26 !important;
+  --color-text-primary-soft: var(--wf-plush-ink) !important;
+  --color-text-primary-soft-alt: var(--wf-plush-ink) !important;
+  --color-text-primary-surface: var(--wf-plush-ink) !important;
+  --color-text-primary-outline: var(--wf-plush-ink) !important;
+  --color-text-primary-ghost: var(--wf-plush-ink) !important;
+  --color-text-primary-ghost-hover: #162a1e !important;
+  --color-text-secondary: var(--wf-plush-muted) !important;
+  --color-text-secondary-solid: var(--wf-plush-muted) !important;
+  --color-text-secondary-soft: var(--wf-plush-muted) !important;
+  --color-text-secondary-ghost: var(--wf-plush-muted) !important;
+  --color-text-tertiary: #646d65 !important;
+  --color-text-toolbar-action: #59655c !important;
+  --color-text-disabled: #70766f !important;
+  --color-text-user-message: #25291d !important;
+  --color-text-inverse: #fffdf3 !important;
+  --color-text-info: #226447 !important;
+  --color-text-info-ghost: #226447 !important;
+  --color-text-success: #25633f !important;
+  --color-text-warning: #85591a !important;
+  --color-text-danger: #a13e45 !important;
+  --color-text-button-outline: var(--wf-plush-ink) !important;
+  --color-text-tooltip: #2e3532 !important;
+  --color-text-activity-control: #566259 !important;
+  --color-text-composer-primary: #fffdf3 !important;
+  --color-text-primary-solid: #fffdf3 !important;
+  --color-text-accent-action: #fffdf3 !important;
+  --color-surface: #c4c7c6 !important;
+  --color-surface-card: #f5f3ea !important;
+  --color-surface-secondary: #d6d8d2 !important;
+  --color-surface-tertiary: #e4e5de !important;
+  --color-surface-elevated: #f6f4eb !important;
+  --color-surface-elevated-secondary: #eeeee5 !important;
+  --color-surface-canvas: #dddeda !important;
+  --color-background-panel: #dedfd9 !important;
+  --color-background-primary-solid: #41654a !important;
+  --color-background-primary-solid-hover: #35583f !important;
+  --color-background-primary-solid-active: #2d4b35 !important;
+  --color-background-primary-soft: #ecece2 !important;
+  --color-background-primary-soft-alt: rgb(62 82 61 / 6%) !important;
+  --color-background-primary-soft-hover: rgb(62 82 61 / 11%) !important;
+  --color-background-secondary-soft: rgb(62 82 61 / 7%) !important;
+  --color-background-secondary-soft-hover: rgb(62 82 61 / 12%) !important;
+  --color-background-secondary-solid: #e6e8dc !important;
+  --color-background-user-message: #d1e3ae !important;
+  --color-background-user-message-compact: #d1e3ae !important;
+  --color-background-composer-surface: #f4f2e8 !important;
+  --color-background-composer-action-bar: #e8e9df !important;
+  --color-background-composer-primary: #41654a !important;
+  --color-background-control-opaque: #eceee4 !important;
+  --color-background-tooltip: #f5f3e9 !important;
+  --color-background-page-search: #eceee4 !important;
+  --color-background-callout-surface: #f0f0e6 !important;
+  --color-border: rgb(74 87 73 / 21%) !important;
+  --color-border-subtle: rgb(74 87 73 / 13%) !important;
+  --color-border-strong: rgb(74 87 73 / 34%) !important;
+  --color-border-primary-outline: rgb(74 87 73 / 27%) !important;
+  --color-background-text-selection: rgb(91 137 75 / 24%) !important;
+  --app-color-text-foreground: var(--wf-plush-ink) !important;
+  --app-color-text-foreground-secondary: var(--wf-plush-muted) !important;
+  --app-color-text-foreground-tertiary: #646d65 !important;
+  --app-color-icon-primary: var(--wf-plush-ink) !important;
+  --app-color-icon-secondary: var(--wf-plush-muted) !important;
+  --app-color-icon-tertiary: #646d65 !important;
+  --app-color-text-accent: #226447 !important;
+  --app-color-background-surface: #c4c7c6 !important;
+  --app-color-background-surface-under: #bec2bf !important;
+  --app-color-background-shell: #d7dad3 !important;
+  --app-color-background-elevated-primary: #f6f4eb !important;
+  --app-color-background-elevated-primary-opaque: #f6f4eb !important;
+  --app-color-background-elevated-secondary: #eeeee5 !important;
+  --app-color-background-elevated-secondary-opaque: #eeeee5 !important;
+  --app-color-background-elevated-tertiary-opaque: #e4e5de !important;
+  --app-color-background-control: #eceee4 !important;
+  --app-color-background-application-menu: #d7dad3 !important;
+  --app-color-foreground-application-menu: #354238 !important;
+  --app-color-border: rgb(74 87 73 / 21%) !important;
+  --app-color-border-light: rgb(74 87 73 / 13%) !important;
+  --app-color-border-heavy: rgb(74 87 73 / 34%) !important;
+  --app-color-border-focus: #53784c !important;
+  --woodfish-thread-ring-face: #efefe2;
+  --woodfish-thread-ring-face-hover: #e5e9d5;
+}
+html[data-woodfish-codex] body {
+  isolation: isolate;
+  background-color: #c4c7c6 !important;
+  background-image: var(--wf-plush-gray) !important;
+  background-size: var(--wf-plush-size) !important;
+  background-repeat: repeat !important;
+  color: var(--wf-plush-ink);
+}
+html[data-woodfish-codex] :is([data-app-shell-main-surface], [data-app-shell-surface-backing], [data-app-action-timeline-scroll]) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-woodfish-codex] :is([data-sidebar-navigation-root], header[data-app-shell-titlebar]) {
+  background-color: #d7dad3 !important;
+  background-image: linear-gradient(rgb(230 232 221 / 69%), rgb(230 232 221 / 69%)), var(--wf-plush-texture) !important;
+  background-size: var(--wf-plush-size) !important;
+}
+html[data-woodfish-codex] [data-app-action-timeline-scroll] :is(
+  [data-user-message-bubble],
+  [data-markdown-text-style="assistant-message"]:not([data-user-message-bubble] *)
+) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: 16px 20px;
+  margin-block: 7px;
+  border: 1px solid rgb(255 255 248 / 70%);
+  border-radius: 18px;
+  background-color: #faf6e9 !important;
+  background-image: var(--wf-plush-ivory) !important;
+  background-size: var(--wf-plush-size) !important;
+  color: var(--wf-plush-ink) !important;
+  overflow-wrap: anywhere;
+  box-shadow: inset 0 3px 7px rgb(255 255 255 / 70%), inset 0 -3px 8px rgb(91 85 62 / 9%), 0 4px 9px rgb(59 65 53 / 17%), 0 0 3px 2px rgb(245 242 225 / 35%);
+}
+html[data-woodfish-codex] [data-app-action-timeline-scroll] [data-user-message-bubble][data-user-message-bubble] {
+  background-color: #d1e3ae !important;
+  background-image: var(--wf-plush-sage) !important;
+  border-color: rgb(224 241 195 / 90%);
+  color: #25291d !important;
+}
+html[data-woodfish-codex] [data-codex-composer-root] [data-composer-surface-variant] {
+  background-color: #f4f2e8 !important;
+  background-image: var(--wf-plush-ivory) !important;
+  background-size: var(--wf-plush-size) !important;
+  border-color: rgb(255 255 245 / 75%) !important;
+  box-shadow: inset 0 2px 6px #fffc, inset 0 -2px 7px #74785b16, 0 4px 14px #3d463424 !important;
+}
+html[data-woodfish-codex] [data-codex-composer-root] [contenteditable="true"] {
+  color: var(--wf-plush-ink) !important;
+  caret-color: #3a6844;
+}
+html[data-woodfish-codex] [data-markdown-text-style="assistant-message"] a { color: #226447; }
+html[data-woodfish-codex] [data-markdown-text-style="assistant-message"] :is(pre, [data-code-block], [data-code-block-source="true"]) {
+  --color-text-primary: #edf1e7 !important;
+  --color-text-secondary: #bbc9ba !important;
+  --color-text: #edf1e7 !important;
+  --color-text-prose: #edf1e7 !important;
+  --app-color-text-foreground: #edf1e7 !important;
+  --color-surface: #252d29 !important;
+  background: #252d29 !important;
+  color: #edf1e7 !important;
+  max-width: 100%;
+  border-radius: 10px;
+}
+html[data-woodfish-codex] [data-markdown-text-style="assistant-message"] pre {
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+html[data-woodfish-codex] [data-markdown-text-style="assistant-message"] :not(pre) > code:not([data-code-block-source] code) {
+  color: #31432e;
+  background-color: #e5e9d9;
+  border-radius: 4px;
+}
+html[data-woodfish-codex] .wf-compact-activity :is(.wf-activity-preview, .wf-activity-menu) {
+  background-color: #f5f3e9;
+  background-image: var(--wf-plush-ivory);
+  background-size: var(--wf-plush-size);
+  border-color: rgb(255 255 246 / 80%);
+  box-shadow: inset 0 2px 4px #fffb, 0 3px 8px #45513b24;
+  color: var(--wf-plush-ink);
+}
+html[data-woodfish-codex] .wf-activity-project { color: var(--wf-plush-muted); }
+html[data-woodfish-codex] .wf-activity-badge { color: #285f8a; }
+html[data-woodfish-codex] .wf-activity-badge[data-tone="ready"] { color: #28653f; }
+html[data-woodfish-codex] .wf-activity-badge[data-tone="warning"] { color: #885914; }
+html[data-woodfish-codex] .wf-activity-badge[data-tone="error"] { color: #a13e45; }
+html[data-woodfish-codex] .wf-compact-activity [data-attention="ready"] { --wf-activity-attention-color: #398255; }
+html[data-woodfish-codex] .wf-compact-activity [data-attention="warning"] { --wf-activity-attention-color: #ae7823; }
+html[data-woodfish-codex] .wf-compact-activity [data-attention="error"] { --wf-activity-attention-color: #b84f58; }
+/* Raised fluffy message cushions: continuous material with a nine-slice alpha silhouette.
+   Preserve native message text, selection, collapse behavior and editor structure. */
+html[data-woodfish-codex] {
+  --wf-plush-mask: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/fur-outline-mask-20261202.svg");
+  --wf-plush-face: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/ivory-fur-runtime.webp");
+  --wf-plush-ivory: linear-gradient(rgb(255 252 241 / 62%), rgb(255 252 241 / 62%)), var(--wf-plush-texture);
+}
+html[data-woodfish-codex] [data-app-action-timeline-scroll] :is(
+  [data-user-message-bubble],
+  [data-markdown-text-style="assistant-message"]:not([data-user-message-bubble] *)
+) {
+  position: relative;
+  isolation: isolate;
+  background: none !important;
+  border-color: transparent;
+  box-shadow: none;
+  filter: drop-shadow(1px 5px 3px rgb(48 43 38 / 34%));
+  text-shadow: 0 1px 0 rgb(255 255 246 / 38%), 0 -.35px .4px rgb(35 44 29 / 30%);
+}
+html[data-woodfish-codex] [data-app-action-timeline-scroll] [data-user-message-bubble][data-user-message-bubble] {
+  background: none !important;
+}
+html[data-woodfish-codex] [data-app-action-timeline-scroll] :is(
+  [data-user-message-bubble],
+  [data-markdown-text-style="assistant-message"]:not([data-user-message-bubble] *)
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  --wf-plush-bubble-light: linear-gradient(to bottom, #fff 0%, #fefdfb 16%, #f4f0ed 43%, #e9e2dd 69%, #d9d0ca 92%, #cfc4bd 100%);
+  background-image: var(--wf-plush-bubble-light), var(--wf-plush-face);
+  background-blend-mode: multiply, normal;
+  filter: saturate(.38);
+  background-size: 100% 100%, 500px 500px;
+  background-clip: border-box;
+  box-shadow: inset 0 2px 11px rgb(255 255 255 / 29%), inset 0 -4px 10px rgb(55 52 36 / 14%);
+  -webkit-mask-box-image-source: var(--wf-plush-mask);
+  -webkit-mask-box-image-slice: 88 fill;
+  -webkit-mask-box-image-width: 29px;
+  -webkit-mask-box-image-outset: 0;
+  -webkit-mask-box-image-repeat: round;
+}
+html[data-woodfish-codex] [data-app-action-timeline-scroll] [data-user-message-bubble][data-user-message-bubble]::before {
+  --wf-plush-bubble-light: linear-gradient(to bottom, #d0e8a0 0%, #c8e497 16%, #bbd68c 50%, #aabe7c 77%, #a1b878 92%, #95a86c 100%);
+  filter: none;
+}
+html[data-woodfish-codex] [data-markdown-text-style="assistant-message"] :is(pre, pre *, [data-code-block], [data-code-block] *, code) {
+  text-shadow: none;
+}
+
+
+/* Begin Woodfish plush chrome: visual layers for the Windows desktop shell. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] {
+  --wf-shell-wool-size: 420px 420px;
+  --wf-shell-cream: linear-gradient(rgb(220 216 208 / 20%), rgb(220 216 208 / 20%));
+  --wf-shell-cream-relief: linear-gradient(to bottom, rgb(255 255 255 / 25%), transparent 24px, transparent calc(100% - 14px), rgb(80 69 57 / 10%));
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] > [class*="ApplicationMenuTopBar"],
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] :is(
+  nav[data-app-navigation-rail],
+  [data-sidebar-navigation-root],
+  header[data-app-shell-titlebar][data-app-shell-application-menu-bar]
+) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* The menu bar is a flex item with its own stacking context. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] > [class*="ApplicationMenuTopBar"] {
+  position: relative;
+  --wf-shell-tint: linear-gradient(#cecac6, #c8c4c0);
+  --wf-shell-tint-blend: multiply;
+  --wf-shell-inset: 1px 0 -1px;
+  --wf-shell-edge: 15px;
+  --wf-shell-softness: .29;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] :is(
+  nav[data-app-navigation-rail],
+  [data-sidebar-navigation-root]
+) {
+  isolation: isolate;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] nav[data-app-navigation-rail] {
+  --wf-shell-tint: linear-gradient(105deg, #d3d1cd, #bfbcb7);
+  --wf-shell-tint-blend: multiply;
+  --wf-shell-inset: 0 0 0 1px;
+  --wf-shell-edge: 17px;
+  --wf-shell-softness: .24;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] :is(
+  [data-sidebar-navigation-root],
+  header[data-app-shell-titlebar][data-app-shell-application-menu-bar]
+) {
+  --wf-shell-tint: var(--wf-shell-cream);
+  --wf-shell-edge: 20px;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] > [class*="ApplicationMenuTopBar"]::before,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] :is(
+  nav[data-app-navigation-rail],
+  [data-sidebar-navigation-root],
+  header[data-app-shell-titlebar][data-app-shell-application-menu-bar]
+)::before {
+  content: "";
+  position: absolute;
+  inset: var(--wf-shell-inset, 0);
+  z-index: -1;
+  pointer-events: none;
+  background-color: #e1ded6;
+  background-image: var(--wf-shell-cream-relief), var(--wf-shell-tint), var(--wf-plush-face);
+  background-blend-mode: normal, var(--wf-shell-tint-blend, normal), normal;
+  background-size: 100% 100%, 100% 100%, var(--wf-shell-wool-size);
+  background-attachment: scroll, scroll, fixed;
+  box-shadow: inset 0 2px 8px rgb(255 255 255 / 42%), inset 0 -4px 10px rgb(66 58 47 / 17%);
+  filter: saturate(var(--wf-shell-softness, .25));
+  -webkit-mask-box-image: var(--wf-plush-mask) 88 fill / var(--wf-shell-edge) / 0 round;
+}
+
+/* Overlap the header under the sidebar at their join; keep the tall edge furry. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]:has([data-sidebar-navigation-root]) header[data-app-shell-titlebar][data-app-shell-application-menu-bar]::before {
+  inset-inline-start: -20px;
+}
+/* End Woodfish plush chrome. */
+
+/* Begin Woodfish interwoven panel joins. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] {
+  --wf-shell-join-depth: 22px;
+  --wf-shell-join-span: 162px;
+  --wf-shell-chrome-gap: 8px;
+  --wf-shell-icon-rail: 52px;
+  --wf-yarn-horizontal: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-yarn-horizontal.svg");
+  --wf-yarn-vertical: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-yarn-vertical.svg");
+  --wf-yarn-dark: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-yarn-dark.svg");
+}
+
+/* Keep the window controls on the native drag bar. Only its paint reaches the workspace. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] > [class*="ApplicationMenuTopBar"] {
+  --wf-shell-tint: linear-gradient(transparent, transparent);
+  --wf-shell-cream-relief: linear-gradient(rgb(255 246 231 / 7%), transparent 52%, rgb(21 18 20 / 5%));
+  --wf-shell-charcoal-light: .35;
+  --wf-shell-inset: 0 0 calc(-1px - var(--wf-shell-chrome-gap));
+  --color-text: #e8e4df !important;
+  --color-text-tertiary: #d0c7bd !important;
+  --color-text-code-yaml: #f3eee7 !important;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] nav[data-app-navigation-rail] {
+  anchor-name: --wf-navigation-rail;
+  --wf-shell-tint: linear-gradient(105deg, #4c4c51, #393b40);
+  --wf-shell-cream-relief: linear-gradient(105deg, rgb(232 235 241 / 7%), transparent 40%, rgb(21 21 23 / 6%));
+  --wf-shell-inset: 0 -9px 0 0;
+  --color-text: #e7e2dc !important;
+  --color-text-tertiary: #c8c5c3 !important;
+  --color-text-primary: #ede8e2 !important;
+  --color-text-primary-ghost: #eee8e1 !important;
+  --color-text-primary-ghost-hover: #fff8ef !important;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] > [class*="ApplicationMenuTopBar"]::before,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] nav[data-app-navigation-rail]::before {
+  -webkit-mask-box-image: none;
+  box-shadow: inset 0 1px 4px rgb(232 228 223 / 12%), inset 0 -2px 5px rgb(10 9 10 / 12%);
+  filter: grayscale(1) brightness(.59) contrast(2.05) brightness(var(--wf-shell-charcoal-light));
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] nav[data-app-navigation-rail]::before {
+  background-attachment: scroll;
+  filter: saturate(var(--wf-shell-softness));
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] > [class*="ApplicationMenuTopBar"] button[data-variant="ghost"]:not(:disabled, [aria-disabled="true"]),
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] nav[data-app-navigation-rail] button[data-variant="ghost"]:not(:disabled, [aria-disabled="true"]) {
+  color: #d9d3cc !important;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] > [class*="ApplicationMenuTopBar"] button[data-variant="ghost"]:not(:disabled, [aria-disabled="true"]):hover,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] nav[data-app-navigation-rail] button[data-variant="ghost"]:not(:disabled, [aria-disabled="true"]):is(:hover, [data-selected]) {
+  color: #fff3e5 !important;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] :is(
+  [data-sidebar-navigation-root],
+  header[data-app-shell-titlebar][data-app-shell-application-menu-bar]
+)::before {
+  inset-block-start: -7px;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-sidebar-navigation-root]::before {
+  inset-inline-start: -7px;
+}
+
+/* These three narrow overlays cross the native boundaries without taking pointer input. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-workspace-row]:has(nav[data-app-navigation-rail])::before,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-workspace-row]:has(nav[data-app-navigation-rail])::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--wf-shell-chrome-gap) - var(--wf-shell-join-depth) / 2);
+  height: var(--wf-shell-join-depth);
+  z-index: 41;
+  pointer-events: none;
+  background-size: var(--wf-shell-join-span) 100%;
+  background-repeat: repeat-x;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-workspace-row]:has(nav[data-app-navigation-rail])::before {
+  left: 0;
+  width: anchor-size(--wf-navigation-rail width, var(--wf-shell-icon-rail));
+  background-image: var(--wf-yarn-dark);
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-workspace-row]:has(nav[data-app-navigation-rail])::after {
+  left: anchor(--wf-navigation-rail right, var(--wf-shell-icon-rail));
+  right: 0;
+  background-image: var(--wf-yarn-horizontal);
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] aside[data-app-shell-left-panel-appearance]:has(nav[data-app-navigation-rail]):has([data-sidebar-navigation-root])::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 0;
+  left: calc(anchor(--wf-navigation-rail right, var(--wf-shell-icon-rail)) - var(--wf-shell-join-depth) / 2);
+  width: var(--wf-shell-join-depth);
+  z-index: 1;
+  pointer-events: none;
+  background: var(--wf-yarn-vertical) left top / 100% var(--wf-shell-join-span) repeat-y;
+}
+/* End Woodfish interwoven panel joins. */
+
+/* Begin Woodfish outer edges and transcript joins. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] {
+  --wf-shell-outer-gutter: 4px;
+  --wf-transcript-join-depth: 17px;
+  --wf-transcript-join-span: 156px;
+  --wf-yarn-transcript-horizontal: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-yarn-transcript-horizontal-v2.svg");
+  --wf-yarn-transcript-vertical: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-yarn-transcript-vertical-v2.svg");
+  --wf-yarn-dark: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-yarn-dark-soft-v2.svg");
+}
+
+/* The window keeps a narrow resize gutter. Extend the paint over it. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] > [class*="ApplicationMenuTopBar"]::before,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-workspace-row]:has(nav[data-app-navigation-rail])::after {
+  inset-inline-end: calc(-1 * var(--wf-shell-outer-gutter));
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] header[data-app-shell-titlebar][data-app-shell-application-menu-bar]::before {
+  inset-inline-end: calc(-1 * var(--wf-shell-outer-gutter) - 7px);
+}
+
+/* Back the rail's clipped corners and the bottom of the sidebar with matching cloth. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] aside[data-app-shell-left-panel-appearance]:has(nav[data-app-navigation-rail])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--wf-shell-outer-gutter));
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#49474a, #424044),
+    var(--wf-plush-face),
+    linear-gradient(rgb(213 208 201 / 40%), rgb(213 208 201 / 40%)),
+    var(--wf-plush-face);
+  background-blend-mode: multiply, normal, normal, normal;
+  background-size:
+    var(--app-shell-navigation-rail-width, 52px) 100%,
+    var(--app-shell-navigation-rail-width, 52px) 100%,
+    100% 13px, 100% 13px;
+  background-position: left top, left top, left bottom, left bottom;
+  background-repeat: no-repeat;
+}
+
+/* Paint the transcript joins for the active chat above its native surfaces. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-active-page="true"] header[data-app-shell-titlebar][data-app-shell-header-layout="thread-edge-scroll"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: calc(-1 * var(--wf-shell-outer-gutter));
+  bottom: calc(-1 * var(--wf-transcript-join-depth) / 2);
+  height: var(--wf-transcript-join-depth);
+  pointer-events: none;
+  background: var(--wf-yarn-transcript-horizontal) left top / var(--wf-transcript-join-span) 100% repeat-x;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] aside[data-app-shell-left-panel-appearance] {
+  anchor-name: --wf-conversation-sidebar;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has(nav[data-app-navigation-rail])::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 10px;
+  top: calc(anchor(--wf-conversation-sidebar top, 44px) - 1px);
+  bottom: 0;
+  z-index: 42;
+  pointer-events: none;
+  background-image: linear-gradient(#49484b, #414042), var(--wf-plush-face);
+  background-blend-mode: multiply, normal;
+  background-size: auto, var(--wf-shell-wool-size);
+  mask-image: linear-gradient(to right, #000 0 64%, transparent);
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]:has([data-app-shell-active-page="true"] header[data-app-shell-header-layout="thread-edge-scroll"])::after {
+  content: "";
+  position: absolute;
+  left: calc(anchor(--wf-conversation-sidebar right) - var(--wf-transcript-join-depth) / 2);
+  top: calc(anchor(--wf-conversation-sidebar top, 44px) + 51px);
+  bottom: 0;
+  width: var(--wf-transcript-join-depth);
+  z-index: 41;
+  pointer-events: none;
+  background: var(--wf-yarn-transcript-vertical) left top / 100% var(--wf-transcript-join-span) repeat-y;
+}
+/* End Woodfish outer edges and transcript joins. */
+
+/* Begin Woodfish translucent transcript seams. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] {
+  --wf-transcript-join-depth: 26px;
+  --wf-join-horizontal-mask: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-transcript-feather-horizontal-mask-v2.svg");
+  --wf-join-vertical-mask: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-transcript-feather-vertical-mask-v2.svg");
+  --wf-join-horizontal-fibres: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-transcript-feather-horizontal-fibres.svg");
+  --wf-join-vertical-fibres: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-transcript-feather-vertical-fibres.svg");
+}
+
+/* Paint one continuous charcoal rail behind the actual controls. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has(nav[data-app-navigation-rail]) nav[data-app-navigation-rail]::before {
+  content: none;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has(nav[data-app-navigation-rail])::before {
+  width: anchor-size(--wf-navigation-rail width, var(--app-shell-navigation-rail-width, 52px));
+  z-index: 39;
+  background-image: linear-gradient(108deg, rgb(244 232 223 / 3%), transparent 43%, rgb(25 21 23 / 6%)), var(--wf-plush-face);
+  background-color: #e7e0d6;
+  background-blend-mode: normal;
+  background-size: 100% 100%, 325px 325px;
+  filter: grayscale(1) brightness(.63) contrast(2.05) brightness(.36);
+  mask-image: none;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] aside[data-app-shell-left-panel-appearance]:has(nav[data-app-navigation-rail])::before {
+  inset: auto 0 calc(-1 * var(--wf-shell-outer-gutter)) var(--app-shell-navigation-rail-width, 52px);
+  height: 13px;
+  background-image: linear-gradient(rgb(213 208 201 / 40%), rgb(213 208 201 / 40%)), var(--wf-plush-face);
+  background-blend-mode: normal;
+  background-size: 100% 100%, var(--wf-shell-wool-size);
+}
+
+/* Let the original grey cloth show through the feathered alpha instead of a grey slab. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-active-page="true"]:has(header[data-app-shell-header-layout="thread-edge-scroll"]) main[data-app-shell-main-surface] {
+  border-inline-start-color: transparent !important;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-active-page="true"] header[data-app-shell-titlebar][data-app-shell-header-layout="thread-edge-scroll"]::after {
+  background-image: var(--wf-join-horizontal-fibres), var(--wf-shell-cream), var(--wf-plush-face);
+  background-size: var(--wf-transcript-join-span) 100%, 100% 100%, var(--wf-shell-wool-size);
+  background-attachment: scroll, scroll, fixed;
+  background-repeat: repeat-x, no-repeat, repeat;
+  filter: saturate(.25);
+  mask-image: var(--wf-join-horizontal-mask);
+  mask-size: var(--wf-transcript-join-span) 100%;
+  mask-repeat: repeat-x;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]:has([data-app-shell-active-page="true"] header[data-app-shell-header-layout="thread-edge-scroll"])::after {
+  top: calc(anchor(--wf-conversation-sidebar top, 44px) + 48px);
+  background-image: var(--wf-join-vertical-fibres), var(--wf-shell-cream), var(--wf-plush-face);
+  background-size: 100% var(--wf-transcript-join-span), 100% 100%, var(--wf-shell-wool-size);
+  background-attachment: scroll, scroll, fixed;
+  background-repeat: repeat-y, no-repeat, repeat;
+  filter: saturate(.25);
+  mask-image: var(--wf-join-vertical-mask);
+  mask-size: 100% var(--wf-transcript-join-span);
+  mask-repeat: repeat-y;
+}
+/* End Woodfish translucent transcript seams. */
+
+/* Begin Woodfish continuous conversation perimeter. */
+@scope (html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll])) {
+  [data-app-shell-workspace-row] > [class*="_PageSurface_"] {
+    box-shadow: none !important;
+  }
+
+  [data-app-shell-active-page="true"] [class*="_MainContentTopFade_"] {
+    background: none !important;
+  }
+
+  /* Let the header fringe clear the timeline before fading content in. */
+  [data-app-shell-active-page="true"] [data-app-action-timeline-scroll] {
+    mask-image: linear-gradient(to bottom, transparent var(--wf-thread-header-overlap, 10px),
+      #000 calc(var(--wf-thread-header-overlap, 10px) + 18px));
+    mask-repeat: no-repeat;
+    scrollbar-color: rgb(74 87 73 / .22) transparent;
+  }
+}
+
+/* Carry one cream texture behind the clipped sidebar and through the bottom gutter. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) aside[data-app-shell-left-panel-appearance]:has(nav[data-app-navigation-rail]):has([data-sidebar-navigation-root])::before {
+  top: -1px;
+  right: 0;
+  bottom: calc(-1 * var(--wf-shell-outer-gutter));
+  left: anchor(--wf-navigation-rail right, var(--app-shell-navigation-rail-width, 52px));
+  height: auto;
+  background-color: #e1ded6;
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 25%), transparent 24px), var(--wf-shell-cream), var(--wf-plush-face);
+  background-blend-mode: normal;
+  background-size: 100% 100%, 100% 100%, var(--wf-shell-wool-size);
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-attachment: scroll, scroll, fixed;
+  filter: saturate(.25);
+  mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) aside[data-app-shell-left-panel-appearance]:has(nav[data-app-navigation-rail]) [data-sidebar-navigation-root]::before {
+  content: none;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) aside[data-app-shell-left-panel-appearance]:has(nav[data-app-navigation-rail]):has([data-sidebar-navigation-root])::after {
+  bottom: calc(-1 * var(--wf-shell-outer-gutter));
+}
+
+/* Use the same origin and cloth for the toolbar and the rail. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has(nav[data-app-navigation-rail])::before,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has(nav[data-app-navigation-rail]) > [class*="ApplicationMenuTopBar"]::before {
+  background: #e7e0d6 var(--wf-plush-face) left top / 325px 325px repeat;
+  filter: grayscale(1) brightness(.63) contrast(2.05) brightness(.36);
+  box-shadow: none;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has(nav[data-app-navigation-rail])::before {
+  top: 0;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-workspace-row]:has(nav[data-app-navigation-rail])::before {
+  content: none;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-active-page="true"] header[data-app-shell-titlebar][data-app-shell-header-layout="thread-edge-scroll"]::before {
+  box-shadow: none;
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 25%), transparent 24px), var(--wf-shell-cream), var(--wf-plush-face);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 11px), transparent);
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) {
+  --wf-transcript-join-depth: 32px;
+}
+/* Keep the native scroll rail available on hover or keyboard focus. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"] [data-sidebar-navigation-root] [data-app-action-sidebar-scroll]:not(:hover, :focus-visible) {
+  scrollbar-color: transparent transparent;
+}
+
+/* End Woodfish continuous conversation perimeter. */
+
+
+
+
+/* Woodfish: short fibres are cut directly into each cloth surface. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] {
+  --wf-seam-fibre-span: 286px;
+  --wf-seam-fibre-depth: 27px;
+  --wf-thread-header-overlap: 10px;
+  --wf-seam-fibre-bottom: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-short-fibre-bottom-v3.svg");
+  --wf-seam-fibre-left: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-short-fibre-left-v3.svg");
+  --wf-seam-fibre-right: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-short-fibre-right-v3.svg");
+  --wf-seam-solid: linear-gradient(#000, #000);
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]):has(nav[data-app-navigation-rail]) > [class*="ApplicationMenuTopBar"]::before,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]):has(nav[data-app-navigation-rail])::before,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) [data-app-shell-workspace-row]:has(nav[data-app-navigation-rail])::after {
+  background: #e7e0d6 var(--wf-plush-face) left top / 325px 325px repeat fixed;
+  filter: grayscale(1) brightness(.63) contrast(2.05) brightness(.36);
+  box-shadow: none;
+  -webkit-mask-box-image: none;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]):has(nav[data-app-navigation-rail]) > [class*="ApplicationMenuTopBar"]::before {
+  bottom: 4px;
+}
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) [data-app-shell-workspace-row]:has(nav[data-app-navigation-rail])::after {
+  top: -8px;
+  left: max(0px, calc(anchor(--wf-navigation-rail right, 52px) - 18px));
+  height: var(--wf-seam-fibre-depth);
+  mask: var(--wf-seam-fibre-bottom) 38px top / var(--wf-seam-fibre-span) 100% repeat-x;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll])::before {
+  width: calc(anchor-size(--wf-navigation-rail width, var(--app-shell-navigation-rail-width, 52px)) + 19px);
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-active-page="true"] header[data-app-shell-titlebar][data-app-shell-header-layout="thread-edge-scroll"]::before,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) aside[data-app-shell-left-panel-appearance]:has(nav[data-app-navigation-rail]):has([data-sidebar-navigation-root])::before {
+  top: -16px;
+  background: var(--wf-shell-cream) left top / 100% 100% no-repeat scroll,
+    #e1ded6 var(--wf-plush-face) left top / var(--wf-shell-wool-size) repeat fixed;
+  filter: saturate(.25);
+  box-shadow: none;
+  -webkit-mask-box-image: none;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-active-page="true"] header[data-app-shell-titlebar][data-app-shell-header-layout="thread-edge-scroll"]::before {
+  bottom: calc(-1 * var(--wf-thread-header-overlap));
+  mask: var(--wf-seam-solid) left top / 100% calc(100% - var(--wf-seam-fibre-depth) + 1px) no-repeat,
+    var(--wf-seam-fibre-bottom) left bottom / var(--wf-seam-fibre-span) var(--wf-seam-fibre-depth) repeat-x;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) aside[data-app-shell-left-panel-appearance]:has(nav[data-app-navigation-rail]):has([data-sidebar-navigation-root])::before {
+  left: calc(anchor(--wf-navigation-rail right, var(--app-shell-navigation-rail-width, 52px)) - 10px);
+  right: -10px;
+  mask: var(--wf-seam-fibre-left) left top / var(--wf-seam-fibre-depth) var(--wf-seam-fibre-span) repeat-y,
+    var(--wf-seam-solid) center / calc(100% - 2 * var(--wf-seam-fibre-depth) + 2px) 100% no-repeat,
+    var(--wf-seam-fibre-right) right top / var(--wf-seam-fibre-depth) var(--wf-seam-fibre-span) repeat-y;
+}
+
+/* The previous yarn decals would outline the new fringes. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar] [data-app-shell-active-page="true"] header[data-app-shell-titlebar][data-app-shell-header-layout="thread-edge-scroll"]::after,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"]:has([data-app-shell-active-page="true"] header[data-app-shell-header-layout="thread-edge-scroll"])::after,
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) aside[data-app-shell-left-panel-appearance]:has(nav[data-app-navigation-rail])::after {
+  content: none;
+}
+/* In a collapsed layout the rail meets grey cloth directly. */
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-responsive-sidebar="false"]:not([data-app-shell-sidebar-open="true"]):has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]):has(nav[data-app-navigation-rail])::before {
+  width: calc(anchor-size(--wf-navigation-rail width, var(--app-shell-navigation-rail-width, 52px)) + 11px);
+  mask: var(--wf-seam-solid) left top / calc(100% - var(--wf-seam-fibre-depth) + 1px) 100% no-repeat,
+    var(--wf-seam-fibre-right) right top / var(--wf-seam-fibre-depth) var(--wf-seam-fibre-span) repeat-y;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-responsive-sidebar="false"]:not([data-app-shell-sidebar-open="true"]):has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) aside[data-app-shell-left-panel-appearance]:has(nav[data-app-navigation-rail])::before {
+  content: none;
+}
+
+html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-responsive-sidebar="false"]:not([data-app-shell-sidebar-open="true"]):has(nav[data-app-navigation-rail]) [data-app-shell-active-page="true"] header[data-app-shell-titlebar][data-app-shell-header-layout="thread-edge-scroll"]::before {
+  left: -9px;
+  mask: linear-gradient(to right, transparent, #000 14px),
+    var(--wf-seam-solid) left top / 100% calc(100% - var(--wf-seam-fibre-depth) + 1px) no-repeat,
+    var(--wf-seam-fibre-bottom) left bottom / var(--wf-seam-fibre-span) var(--wf-seam-fibre-depth) repeat-x;
+  mask-composite: intersect, add;
+}
+/* End Woodfish short-fibre seams. */
+/* Let the continuous grey cloth show through the side chat and its resize seam. */
+html[data-woodfish-codex] [data-app-shell-compact-page-gutter]:has(> [data-app-shell-tab-panel-controller][data-tab-id^="sidechat:"]) {
+  background-color: transparent !important;
+}
+
+html[data-woodfish-codex] aside[data-app-shell-focus-area="right-panel"] [class~="border-l"]:has([data-app-shell-tab-panel-controller][data-tab-id^="sidechat:"] [data-app-action-timeline-scroll]) {
+  border-inline-start-color: transparent !important;
+}
+
+/* Continuous charcoal pile through the tab bar and down to the window edge. */
+html[data-woodfish-codex] [data-app-shell-active-page="true"]:has([data-app-shell-main-content-layout][data-app-shell-workspace-layout="split"][data-app-shell-right-panel-full-width="false"]) header[data-app-shell-titlebar]:has([data-app-shell-tab-controller="right"]) > [data-app-shell-header-slot="end"]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(-1 * (var(--wf-thread-header-overlap, 10px) + 4px));
+  inset-inline-start: 0;
+  inline-size: 26px;
+  block-size: 100vh;
+  margin-inline-start: -13px;
+  pointer-events: none;
+  background: #e7e0d6 var(--wf-plush-face) left top / 325px 325px repeat fixed;
+  filter: grayscale(1) brightness(.63) contrast(2.05) brightness(.36);
+  mask: url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-title-fibre-turned-left.svg") left top / 100% var(--wf-seam-fibre-span) repeat-y,
+    url("__WAIGUAN_EFFECT_URL__/waiguan-plush/woodfish-title-fibre-turned-right.svg") right top / 100% var(--wf-seam-fibre-span) repeat-y;
+  mask-composite: intersect;
+}
+
+/* END WOODFISH SHORT PLUSH */
+
+/* Keep the colored frame and one sweep at activation. Hover can loop while in use. */
+html[data-woodfish-codex] .sidebar-navigation :is(
+  [data-app-action-sidebar-thread-active="true"],
+  [data-app-action-sidebar-thread-row]:has(.motion-safe\:animate-spin)
+):not(:hover),
+html[data-woodfish-codex] .sidebar-navigation :is(
+  [data-app-action-sidebar-thread-active="true"],
+  [data-app-action-sidebar-thread-row]:has(.motion-safe\:animate-spin)
+):not(:hover)::before {
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both;
+}
