@@ -827,6 +827,103 @@ html[data-woodfish-codex] [data-app-shell-active-page="true"]:has([data-app-shel
 
 /* END WOODFISH SHORT PLUSH */
 
+/* The shared shell keeps the menu and title outside the active page.
+   Match the structure so the same CSS can run with either shell. */
+@scope (html[data-woodfish-codex][data-codex-window-type="electron"] [data-app-shell-frame][data-app-shell-application-menu-bar]:has([data-app-shell-unified-tab-strip] > header[data-app-shell-titlebar] [data-app-shell-main-titlebar])) {
+  :scope {
+    background-image: none !important;
+  }
+
+  :scope > :has([role="menubar"]) {
+    position: relative;
+    --color-text-tertiary: #ded8ce;
+    --color-text-activity-control: #ded8ce;
+    --color-text: #fff8ec;
+    --color-text-disabled: #99938c;
+  }
+
+  :scope > :has([role="menubar"])::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: #e7e0d6 var(--wf-plush-face) left top / 325px 325px repeat fixed;
+    filter: grayscale(1) brightness(.63) contrast(2.05) brightness(.36);
+  }
+
+  :scope > :has([role="menubar"]) :is([role="menuitem"], button[data-variant="ghost"]):not(:disabled, [aria-disabled="true"]) {
+    color: #ded8ce;
+  }
+
+  :scope > :has([role="menubar"]) :is([role="menuitem"], button[data-variant="ghost"]):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible, [aria-expanded="true"]) {
+    color: #fff8ec;
+  }
+
+  [data-app-shell-unified-tab-strip]:has(> header[data-app-shell-titlebar] [data-app-shell-main-titlebar]) {
+    --app-shell-content-fade: none !important;
+  }
+
+  [data-app-shell-unified-tab-strip] > header[data-app-shell-titlebar] {
+    overflow-clip-margin: var(--wf-shell-outer-gutter);
+  }
+
+  :scope[data-app-shell-frame][data-app-shell-application-menu-bar]
+    [data-app-shell-unified-tab-strip][data-app-shell-page-surface] > header[data-app-shell-titlebar][data-app-shell-application-menu-bar]::before {
+    inset: -16px calc(-1 * var(--wf-shell-outer-gutter)) calc(-1 * var(--wf-thread-header-overlap)) 0;
+    background: var(--wf-shell-cream) left top / 100% 100% no-repeat scroll,
+      #e1ded6 var(--wf-plush-face) left top / var(--wf-shell-wool-size) repeat fixed;
+    filter: saturate(.25);
+    box-shadow: none;
+    -webkit-mask-box-image: none;
+    mask: var(--wf-seam-solid) left top / 100% calc(100% - var(--wf-seam-fibre-depth) + 1px) no-repeat,
+      var(--wf-seam-fibre-bottom) left bottom / var(--wf-seam-fibre-span) var(--wf-seam-fibre-depth) repeat-x;
+  }
+
+  [data-app-shell-surface-backing]::after {
+    box-shadow: none !important;
+  }
+
+  /* Keep the fade on the transcript alone. The composer and art are outside
+     the scroller's painted content in this layout. */
+  :scope [data-app-shell-active-page="true"] [data-app-action-timeline-scroll] {
+    mask-image: linear-gradient(to bottom,
+      transparent var(--wf-thread-header-overlap),
+      #000 calc(var(--wf-thread-header-overlap) + 18px),
+      #000 calc(100% - 36px), transparent);
+  }
+
+  [data-app-shell-active-page="true"] .pointer-events-none[class~="inset-x-0"][class~="bottom-0"]:has([data-codex-composer-root][data-composer-placement="thread"])::before,
+  [data-app-shell-active-page="true"] .pointer-events-none[class~="inset-x-0"][class~="bottom-0"]:has([data-codex-composer-root][data-composer-placement="thread"])::after {
+    background: none !important;
+  }
+
+  /* Continue the header under the translucent fringe when the projects are closed.
+     Taper the charcoal backing across the same edge as its short fibres. */
+  :scope[data-app-shell-frame][data-app-shell-application-menu-bar][data-app-shell-responsive-sidebar="false"][data-app-shell-sidebar-open="false"]:has(nav[data-app-navigation-rail]):has([data-app-shell-unified-tab-strip] > header[data-app-shell-titlebar]):has([data-app-shell-active-page="true"] [data-app-action-timeline-scroll]) {
+    --wf-collapsed-rail-underlap: 16px;
+
+    &::before {
+      mask: linear-gradient(to right, #000 calc(100% - 20px), rgb(0 0 0 / 62%) calc(100% - 10px), transparent),
+        var(--wf-seam-solid) left top / calc(100% - var(--wf-seam-fibre-depth) + 1px) 100% no-repeat,
+        var(--wf-seam-fibre-right) right top / var(--wf-seam-fibre-depth) var(--wf-seam-fibre-span) repeat-y;
+      mask-composite: intersect, add;
+    }
+
+    nav[data-app-navigation-rail] > [class~="border-e-hairline"][class~="pointer-events-none"] {
+      border-inline-end-color: transparent;
+    }
+
+    [data-app-shell-unified-tab-strip] > header[data-app-shell-titlebar] {
+      overflow-x: visible;
+    }
+
+    [data-app-shell-unified-tab-strip] > header[data-app-shell-titlebar]::before {
+      inset-inline-start: calc(-1 * var(--wf-collapsed-rail-underlap));
+    }
+  }
+}
+
 /* Keep the colored frame and one sweep at activation. Hover can loop while in use. */
 html[data-woodfish-codex] .sidebar-navigation :is(
   [data-app-action-sidebar-thread-active="true"],

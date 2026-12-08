@@ -556,9 +556,10 @@ module.exports = function compactActivity(ctx) {
       sideChatTabs().get(id)?.click();
       return;
     }
-    window.dispatchEvent(new MessageEvent("message", {
-      data: { type: "navigate-to-route", path: `/local/${encodeURIComponent(id)}` }
-    }));
+    // The desktop router accepts messages sent by the current window.
+    const origin = window.location.origin;
+    window.postMessage({ type: "navigate-to-route", path: `/local/${encodeURIComponent(id)}` },
+      origin === "null" ? "*" : origin);
   });
   ctx.on(document, "pointerdown", event => {
     if (!menu.hidden && !widget.contains(event.target)) setMenuOpen(false);
